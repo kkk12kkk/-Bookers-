@@ -1,9 +1,9 @@
 Rails.application.routes.draw do
-  get 'books/new'
   post 'books' => 'books#create' 
   get 'books' => 'books#index'
   get 'books/edit'
-  get '/top' => 'homes#top'
+  root to: 'homes#top'
   get 'books/:id' => 'books#show'
+  get 'books/:id' => 'books#show', as: 'book'
   resources :books
 end

@@ -1,11 +1,30 @@
-<h1>編集画面</h1>
-<%= form_with model: @book, url: update_book_path(@book.id), method: :patch do |f| %>
-  <h4>タイトル</h4>
-  <%= f.text_field :title %>
-  
-  <h4>本文</h4>
-  <%= f.text_area :body %>
-  
-  <%= f.submit '保存' %>
-  
+<h1>Editing Book</h1>
+<% if @book.errors.any? %>
+  <%= @book.errors.count %>errors prohibited this book from being updated:
+  <ul>
+    <% @book.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @book do |f| %>
+  <div class="row mt-1">
+    <label for="inputName">Title</label>
+  </div>
+  <div class="row">
+    <%= f.text_field :title %>
+  </div>
+  <div class="row mt-3">
+    <label for="inputIntroduction">Body</label>
+  </div>
+  <div class="row">
+    <%= f.text_area :body %>
+  </div>
+  <div class="row mt-3">
+    <%= f.submit "Update Book" %>
+  </div>
+  <div class="row ml-0">
+  <%= link_to "Show", book_path(@book) %> |
+  <%= link_to "Back", books_path %>
 <% end %>
